@@ -16,11 +16,71 @@
     </div>
 
   </div>
+<section class="filtres">
+
+  <!-- Search -->
+  <input
+    type="text"
+    placeholder="Rechercher un événement..."
+    [(ngModel)]="recherche"
+  >
+
+  <!-- Category filter -->
+  <select [(ngModel)]="categorieSelectionnee">
+
+    <option value="tous">Toutes les catégories</option>
+
+    <option value="atelier">Atelier</option>
+
+    <option value="conference">Conférence</option>
+
+    <option value="competition">Compétition</option>
+
+    <option value="sortie">Sortie</option>
+
+  </select>
+
+  <!-- Club filter -->
+  <select [(ngModel)]="clubSelectionne">
+
+    <option value="tous">Tous les clubs</option>
+
+    <option value="Club Robotique">Club Robotique</option>
+
+    <option value="Club Informatique">Club Informatique</option>
+
+    <option value="Club Sportif">Club Sportif</option>
+
+    <option value="Club Culturel">Club Culturel</option>
+
+    <option value="Club Enactus">Club Enactus</option>
+
+  </select>
+
+  <!-- Sorting -->
+  <select [(ngModel)]="triSelectionne">
+
+    <option value="date">Date croissante</option>
+
+    <option value="dateDesc">Date décroissante</option>
+
+    <option value="places">Places restantes</option>
+
+  </select>
+
+</section>
 
   <!-- Events grid -->
   <div class="events-grid">
 
-    @for (evenement of evenements(); track evenement.id) {
+    @for (
+  evenement of evenements()
+    | rechercheEvenements:recherche
+    | filtreCategorie:categorieSelectionnee
+    | filtreClub:clubSelectionne
+    | triEvenements:triSelectionne;
+  track evenement.id
+)  {
 <!-- sends to the card -->
       <app-carte-evenement
         [evenement]="evenement"
@@ -33,7 +93,7 @@
     @empty {
 
       <p class="empty-message">
-        Aucun événement disponible pour le moment.
+        Aucun événement trouvé.
       </p>
 
     }

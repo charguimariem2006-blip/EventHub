@@ -65,3 +65,28 @@
   }
 
 }
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+  padding: 20px;
+  background-color: #f5f5f5;
+  border-radius: 10px;
+}
+
+.filtres input,
+.filtres select {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.filtres input:focus,
+.filtres select:focus {
+  outline: none;
+  border-color: #3b82f6;
+}

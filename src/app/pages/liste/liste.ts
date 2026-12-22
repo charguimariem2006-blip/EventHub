@@ -4,14 +4,33 @@ import { CarteEvenement } from '../../composants/carte-evenement/carte-evenement
 
 import { EvenementsService } from '../../services/evenements';
 
+import { FormsModule } from '@angular/forms';
+import { RechercheEvenementsPipe } from '../../pipes/recherche-evenements-pipe';
+import { FiltreCategoriePipe } from '../../pipes/filtre-categorie-pipe';
+import { FiltreClubPipe } from '../../pipes/filtre-club-pipe';
+import { TriEvenementsPipe } from '../../pipes/tri-evenements-pipe';
 @Component({
   selector: 'app-liste',
   standalone: true,
-  imports: [CarteEvenement],
+  imports: [CarteEvenement,
+    FormsModule,
+  RechercheEvenementsPipe,
+  FiltreCategoriePipe,
+  FiltreClubPipe,
+  TriEvenementsPipe
+  ],
   templateUrl: './liste.html',
   styleUrl: './liste.css'
 })
 export class Liste {
+  
+recherche = '';
+
+categorieSelectionnee = 'tous';
+
+clubSelectionne = 'tous';
+
+triSelectionne = 'date';
 
   private evenementsService = inject(EvenementsService);
 
