@@ -1,0 +1,111 @@
+.event-card {
+  position: relative;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.event-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.event-category {
+  margin-bottom: 15px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.atelier {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.conference {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+.competition {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.sortie {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.favorite-button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  border: none;
+  background: transparent;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.event-content h2 {
+  font-size: 20px;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.club {
+  color: #4f46e5;
+  font-weight: 600;
+}
+
+.description {
+  color: #6b7280;
+  line-height: 1.6;
+  margin: 15px 0;
+}
+
+.event-details {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #374151;
+  font-size: 14px;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.termine-label {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.complet {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.presque-complet {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.event-card.termine {
+  opacity: 0.7;
+}

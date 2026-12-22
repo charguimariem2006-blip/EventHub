@@ -1,0 +1,43 @@
+<section class="liste-page">
+
+  <!-- Page heading -->
+  <div class="page-header">
+
+    <div>
+      <h1>Découvrez nos événements</h1>
+
+      <p>
+        Explorez les événements organisés par les clubs étudiants.
+      </p>
+    </div>
+
+    <div class="favorites-counter">
+      ❤️ {{ favoris().length }} favoris
+    </div>
+
+  </div>
+
+  <!-- Events grid -->
+  <div class="events-grid">
+
+    @for (evenement of evenements(); track evenement.id) {
+<!-- sends to the card -->
+      <app-carte-evenement
+        [evenement]="evenement"
+        [estFavori]="favoris().includes(evenement.id)"
+        (favoriChange)="basculerFavori($event)"
+      />
+
+    }
+
+    @empty {
+
+      <p class="empty-message">
+        Aucun événement disponible pour le moment.
+      </p>
+
+    }
+
+  </div>
+
+</section>

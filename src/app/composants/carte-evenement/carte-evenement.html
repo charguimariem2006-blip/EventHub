@@ -1,0 +1,80 @@
+<article class="event-card" [class.termine]="estTermine()">
+
+  <!-- Event category -->
+  <div class="event-category">
+
+    @switch (evenement().categorie) {
+
+      @case ('atelier') {
+        <span class="badge atelier">Atelier</span>
+      }
+
+      @case ('conference') {
+        <span class="badge conference">Conférence</span>
+      }
+
+      @case ('competition') {
+        <span class="badge competition">Compétition</span>
+      }
+
+      @case ('sortie') {
+        <span class="badge sortie">Sortie</span>
+      }
+
+    }
+
+  </div>
+
+  <!-- Favorite button -->
+  <button
+    class="favorite-button"
+    (click)="basculerFavori()"
+    [attr.aria-label]="estFavori() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
+  >
+    {{ estFavori() ? '❤️' : '♡' }}
+  </button>
+
+  <!-- Event information -->
+  <div class="event-content">
+
+    <h2>{{ evenement().titre }}</h2>
+
+    <p class="club">{{ evenement().club }}</p>
+
+    <p class="description">
+      {{ evenement().description }}
+    </p>
+
+    <div class="event-details">
+
+      <p>
+        📅 {{ evenement().date | date:'dd/MM/yyyy' }}
+      </p>
+
+      <p>
+        📍 {{ evenement().lieu }}
+      </p>
+
+      <p>
+        🎟️ {{ placesRestantes() }} places restantes
+      </p>
+
+      <p>
+        {{ evenement().gratuit ? 'Gratuit' : 'Payant' }}
+      </p>
+
+    </div>
+
+    @if (estTermine()) {
+      <span class="status termine-label">Terminé</span>
+    }
+    @else if (placesRestantes() === 0) {
+      <span class="status complet">Complet</span>
+    }
+    @else if (placesRestantes() === 1) {
+      <span class="status presque-complet">Dernière place !</span>
+    }
+
+  </div>
+
+</article>
