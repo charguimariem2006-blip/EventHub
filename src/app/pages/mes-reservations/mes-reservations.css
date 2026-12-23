@@ -1,0 +1,107 @@
+.reservations-container {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 20px;
+}
+
+.reservations-container h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.description {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.reservations-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.reservation-card {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.reservation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.reservation-header h2 {
+  font-size: 20px;
+  color: #222;
+}
+
+.reservation-status {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.reservation-details p {
+  margin-bottom: 12px;
+  color: #555;
+}
+
+.reservation-details strong {
+  color: #222;
+}
+
+.cancel-button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 8px;
+  background: #dc2626;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cancel-button:hover {
+  background: #991b1b;
+}
+
+.empty-message {
+  text-align: center;
+  background: #f8fafc;
+  padding: 50px 20px;
+  border-radius: 12px;
+}
+
+.empty-message h2 {
+  margin-bottom: 15px;
+}
+
+.empty-message p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.empty-message a {
+  display: inline-block;
+  padding: 12px 20px;
+  background: #2563eb;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.empty-message a:hover {
+  background: #1d4ed8;
+}

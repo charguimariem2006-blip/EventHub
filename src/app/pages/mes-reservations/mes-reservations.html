@@ -1,0 +1,92 @@
+<section class="reservations-container">
+
+  <h1>Mes réservations</h1>
+
+  <p class="description">
+    Retrouvez ici toutes vos réservations d'événements.
+  </p>
+
+  @if (mesReservations().length === 0) {
+
+    <div class="empty-message">
+
+      <h2>Aucune réservation</h2>
+
+      <p>
+        Vous n'avez pas encore réservé de places pour un événement.
+      </p>
+
+      <a routerLink="/evenements">
+        Découvrir les événements
+      </a>
+
+    </div>
+
+  } @else {
+
+    <div class="reservations-list">
+
+      @for (reservation of mesReservations(); track reservation.id) {
+
+        @if (evenementsService.getById(reservation.evenementId); as event) {
+
+          <article class="reservation-card">
+
+            <div class="reservation-header">
+
+              <h2>{{ event.titre }}</h2>
+
+              <span class="reservation-status">
+                Confirmée
+              </span>
+
+            </div>
+
+            <div class="reservation-details">
+
+              <p>
+                <strong>Catégorie :</strong>
+                {{ event.categorie }}
+              </p>
+
+              <p>
+                <strong>Club :</strong>
+                {{ event.club }}
+              </p>
+
+              <p>
+                <strong>Nombre de places :</strong>
+                {{ reservation.nbPlaces }}
+              </p>
+
+              <p>
+                <strong>Téléphone :</strong>
+                {{ reservation.telephone }}
+              </p>
+
+              <p>
+                <strong>Date de réservation :</strong>
+                {{ reservation.dateReservation | date:'dd/MM/yyyy' }}
+              </p>
+
+            </div>
+
+            <button
+              type="button"
+              class="cancel-button"
+              (click)="annulerReservation(reservation.id)"
+            >
+              Annuler la réservation
+            </button>
+
+          </article>
+
+        }
+
+      }
+
+    </div>
+
+  }
+
+</section>
