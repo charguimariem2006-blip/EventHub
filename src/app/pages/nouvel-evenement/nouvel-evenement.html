@@ -1,0 +1,196 @@
+<section class="form-container">
+
+  <h1>Créer un nouvel événement</h1>
+
+  <p class="subtitle">
+    Remplissez les informations pour publier votre événement.
+  </p>
+
+
+  <form [formGroup]="formulaire" (ngSubmit)="publier()">
+
+    <!-- Titre -->
+    <div class="form-group">
+
+      <label for="titre">Titre</label>
+
+      <input
+        type="text"
+        id="titre"
+        formControlName="titre"
+        placeholder="Titre de l'événement"
+      >
+
+      @if (formulaire.get('titre')?.touched &&
+           formulaire.get('titre')?.hasError('required')) {
+        <small>Le titre est obligatoire.</small>
+      }
+
+      @if (formulaire.get('titre')?.touched &&
+           formulaire.get('titre')?.hasError('minlength')) {
+        <small>Le titre doit contenir au moins 5 caractères.</small>
+      }
+
+      @if (formulaire.get('titre')?.touched &&
+           formulaire.get('titre')?.hasError('maxlength')) {
+        <small>Le titre ne doit pas dépasser 60 caractères.</small>
+      }
+
+    </div>
+
+
+    <!-- Description -->
+    <div class="form-group">
+
+      <label for="description">Description</label>
+
+      <textarea
+        id="description"
+        formControlName="description"
+        placeholder="Description de l'événement"
+      ></textarea>
+
+      @if (formulaire.get('description')?.touched &&
+           formulaire.get('description')?.invalid) {
+        <small>
+          La description est obligatoire et doit contenir au moins 20 caractères.
+        </small>
+      }
+
+    </div>
+
+
+    <!-- Catégorie -->
+    <div class="form-group">
+
+      <label for="categorie">Catégorie</label>
+
+      <select id="categorie" formControlName="categorie">
+
+        @for (categorie of categories; track categorie) {
+          <option [value]="categorie">
+            {{ categorie }}
+          </option>
+        }
+
+      </select>
+
+    </div>
+
+
+    <!-- Club -->
+    <div class="form-group">
+
+      <label for="club">Club</label>
+
+      <input
+        type="text"
+        id="club"
+        formControlName="club"
+        placeholder="Nom du club"
+      >
+
+      @if (formulaire.get('club')?.touched &&
+           formulaire.get('club')?.invalid) {
+        <small>Le club est obligatoire.</small>
+      }
+
+    </div>
+
+
+    <!-- Lieu -->
+    <div class="form-group">
+
+      <label for="lieu">Lieu</label>
+
+      <input
+        type="text"
+        id="lieu"
+        formControlName="lieu"
+        placeholder="Lieu de l'événement"
+      >
+
+      @if (formulaire.get('lieu')?.touched &&
+           formulaire.get('lieu')?.invalid) {
+        <small>Le lieu est obligatoire.</small>
+      }
+
+    </div>
+
+
+    <!-- Date and time -->
+    <div class="form-group">
+
+      <label for="date">Date et heure</label>
+
+      <input
+        type="datetime-local"
+        id="date"
+        formControlName="date"
+      >
+
+      @if (formulaire.get('date')?.touched &&
+           formulaire.get('date')?.hasError('required')) {
+        <small>La date est obligatoire.</small>
+      }
+
+      @if (formulaire.get('date')?.touched &&
+           formulaire.get('date')?.hasError('dateFuture')) {
+        <small>La date doit être dans le futur.</small>
+      }
+
+      @if (formulaire.get('date')?.touched &&
+           formulaire.get('date')?.hasError('dateInvalide')) {
+        <small>Veuillez saisir une date valide.</small>
+      }
+
+    </div>
+
+
+    <!-- Capacity -->
+    <div class="form-group">
+
+      <label for="capacite">Capacité</label>
+
+      <input
+        type="number"
+        id="capacite"
+        formControlName="capacite"
+        min="5"
+      >
+
+      @if (formulaire.get('capacite')?.touched &&
+           formulaire.get('capacite')?.invalid) {
+        <small>
+          La capacité doit être un nombre entier supérieur ou égal à 5.
+        </small>
+      }
+
+    </div>
+
+
+    <!-- Free event -->
+    <div class="checkbox-group">
+
+      <input
+        type="checkbox"
+        id="gratuit"
+        formControlName="gratuit"
+      >
+
+      <label for="gratuit">Événement gratuit</label>
+
+    </div>
+
+
+    <!-- Submit -->
+    <button
+      type="submit"
+      [disabled]="formulaire.invalid"
+    >
+      Publier l'événement
+    </button>
+
+  </form>
+
+</section>

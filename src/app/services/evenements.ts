@@ -68,23 +68,24 @@ export class EvenementsService {
   }
 
   // 7. Add a new event
-  ajouterEvenement(
-    nouvelEvenement: Omit<Evenement, 'id'>// !insert id (self generated)
-  ): Evenement {
+  ajouterEvenement(evenement: Omit<Evenement, 'id' | 'placesReservees'>): Evenement  {
 
-    const nouveau: Evenement = {
-      ...nouvelEvenement,
-      id: Math.max(
-        0,
-        ...this.evenementsSignal().map(e => e.id)
-      ) + 1
-    };
+  // Generate a new unique ID
+  const id = Math.max(
+    0,
+    ...this.evenementsSignal().map(e => e.id)
+  ) + 1;
 
-    this.evenementsSignal.update(evenements => [
-      ...evenements,
-      nouveau
-    ]);
+  // Create the new event
+  const nouvelEvenement: Evenement = {
+    ...evenement,
+    id: id,
+    placesReservees: 0
+  };
 
-    return nouveau;
-  }
+  // Add the event without modifying the original array
+  this.evenementsSignal.update(liste => [...liste, nouvelEvenement]);
+
+  return nouvelEvenement;
+}
 }

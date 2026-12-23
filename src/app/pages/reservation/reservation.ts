@@ -68,6 +68,11 @@ export class ReservationComponent {
       this.message = 'Impossible de réaliser la réservation.';
       return;
     }
+    // Check whether the event has already finished
+if (this.evenement.date < new Date()) {
+  this.message = 'Impossible de réserver un événement terminé.';
+  return;
+}
 
     if (this.formulaire.invalid) {
       this.formulaire.markAllAsTouched();

@@ -86,21 +86,21 @@
 
 </div>
 <!-- Reservation button -->
-@if (placesRestantes() > 0){
+@if (estTermine()) {
 
-  <a
-    [routerLink]="['/evenements', event.id, 'reserver']"
-    class="reservation-button">
+  <p class="message-termine">
+    Cet événement est terminé.
+  </p>
 
-    Réserver maintenant
+} @else if (placesRestantes() > 0) {
 
+  <a class="reservation-button" [routerLink]="['/evenements', event.id, 'reserver']">
+    Réserver
   </a>
 
-}@else {
+} @else {
 
-  <p class="error">
-    Désolé, cet événement est complet.
-  </p>
+  <p>Désolé, cet événement est complet.</p>
 
 }
 
