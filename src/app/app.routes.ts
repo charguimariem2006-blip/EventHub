@@ -52,4 +52,11 @@ export const routes: Routes = [
 
   canActivate: [authGuard, organisateurGuard]
 },
+{
+  path: '**',
+
+  loadComponent: () =>
+    import('./pages/page-introuvable/page-introuvable')
+      .then(m => m.PageIntrouvable)
+}
 ];
