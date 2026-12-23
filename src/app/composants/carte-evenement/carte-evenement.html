@@ -71,14 +71,18 @@
     </div>
 
     @if (estTermine()) {
-      <span class="status termine-label">Terminé</span>
+  <span class="status termine-label">Terminé</span>
     }
-    @else if (placesRestantes() === 0) {
-      <span class="status complet">Complet</span>
-    }
-    @else if (placesRestantes() === 1) {
-      <span class="status presque-complet">Dernière place !</span>
-    }
+    @else {
+  <span
+    class="status"
+    [class.complet]="placesRestantes() === 0"
+    [class.derniere-place]="placesRestantes() === 1"
+    [class.disponible]="placesRestantes() > 1"
+  >
+    {{ placesRestantes() | etatPlaces }}
+  </span>
+}
 
   </div>
 

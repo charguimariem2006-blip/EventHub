@@ -15,20 +15,50 @@
         Événements
       </a>
 
-      <a routerLink="/mes-reservations" routerLinkActive="active">
-        Mes réservations
-      </a>
+      @if (session.estConnecte()) {
 
-      <a routerLink="/organisateur/nouveau" routerLinkActive="active">
-        Créer un événement
-      </a>
+        <a routerLink="/mes-reservations" routerLinkActive="active">
+          Mes réservations
+        </a>
+
+      }
+
+      @if (session.estOrganisateur()) {
+
+        <a routerLink="/organisateur/nouveau" routerLinkActive="active">
+          Créer un événement
+        </a>
+
+      }
 
     </nav>
 
-    <!-- Login button -->
-    <a routerLink="/connexion" class="login-button">
-      Connexion
-    </a>
+    <!-- Login and logout -->
+    <div class="login-section">
+
+      @if (session.estConnecte()) {
+
+        @if (session.utilisateur(); as utilisateur) {
+
+          <span class="user-name">
+            Bonjour {{ utilisateur.nom }}
+          </span>
+
+          <button class="login-button" (click)="deconnecter()">
+            Déconnexion
+          </button>
+
+        }
+
+      } @else {
+
+        <a routerLink="/connexion" class="login-button">
+          Connexion
+        </a>
+
+      }
+
+    </div>
 
   </div>
 

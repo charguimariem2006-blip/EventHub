@@ -1,0 +1,73 @@
+<section class="connexion-container">
+
+  <div class="connexion-card">
+
+    <h1>Connexion</h1>
+
+    <p class="subtitle">
+      Connectez-vous pour accéder aux fonctionnalités d'EventHub.
+    </p>
+
+    <form [formGroup]="formulaire" (ngSubmit)="seConnecter()">
+
+      <div class="form-group">
+
+        <label for="email">Adresse email</label>
+
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="exemple@iset.tn"
+        >
+
+        @if (formulaire.controls.email.invalid &&
+             formulaire.controls.email.touched) {
+
+          @if (formulaire.controls.email.errors?.['required']) {
+            <small>Veuillez saisir votre email.</small>
+          }
+
+          @if (formulaire.controls.email.errors?.['email']) {
+            <small>Veuillez saisir une adresse email valide.</small>
+          }
+        }
+
+      </div>
+
+      <div class="form-group">
+
+        <label for="motDePasse">Mot de passe</label>
+
+        <input
+          id="motDePasse"
+          type="password"
+          formControlName="motDePasse"
+          placeholder="Votre mot de passe"
+        >
+
+        @if (formulaire.controls.motDePasse.invalid &&
+             formulaire.controls.motDePasse.touched) {
+
+          <small>Veuillez saisir votre mot de passe.</small>
+        }
+
+      </div>
+
+      @if (erreur) {
+        <p class="error-message">{{ erreur }}</p>
+      }
+
+      <button type="submit">
+        Se connecter
+      </button>
+
+    </form>
+
+    <a routerLink="/evenements" class="back-link">
+      Retour aux événements
+    </a>
+
+  </div>
+
+</section>

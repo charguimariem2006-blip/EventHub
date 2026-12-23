@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { Liste } from './pages/liste/liste';
 
 export const routes: Routes = [
 
@@ -10,9 +11,7 @@ export const routes: Routes = [
 
   {
     path: 'evenements',
-    loadComponent: () =>
-      import('./pages/liste/liste')
-        .then(m => m.Liste)
+    component: Liste
   },
 
   {
@@ -20,6 +19,14 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./pages/details-evenement/details-evenement')
         .then(m => m.DetailsEvenement)
+  },
+
+  {
+    path: 'connexion',
+    loadComponent: () =>
+      import('./pages/connexion/connexion')
+        .then(m => m.Connexion),
+    title: 'Connexion'
   }
 
 ];

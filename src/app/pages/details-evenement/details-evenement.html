@@ -64,22 +64,27 @@
     </div>
 
     <!-- Availability -->
-    <div class="availability-section">
+<div class="availability-section">
 
-      <h2>Disponibilité</h2>
+  <h2>Disponibilité</h2>
 
-      
-      @if (placesRestantes() === 0) {
-        <span class="status complet">Complet</span>
-      }
-      @else if (placesRestantes() === 1) {
-        <span class="status derniere-place">Dernière place !</span>
-      }
-      @else {
-        <span class="status disponible">Disponible</span>
-      }
+  @if (estTermine()) {
+    <span class="status termine-label">
+      Terminé
+    </span>
+  }
+  @else {
+    <span
+      class="status"
+      [class.complet]="placesRestantes() === 0"
+      [class.derniere-place]="placesRestantes() === 1"
+      [class.disponible]="placesRestantes() > 1"
+    >
+      {{ placesRestantes() | etatPlaces }}
+    </span>
+  }
 
-    </div>
+</div>
 
   </section>
 

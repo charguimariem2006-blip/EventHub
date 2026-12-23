@@ -2,10 +2,11 @@ import { Component, inject, computed } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { EvenementsService } from '../../services/evenements';
 import { DatePipe } from '@angular/common';
+import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
 @Component({
   selector: 'app-details-evenement',
   standalone: true,
-  imports: [DatePipe],
+  imports: [DatePipe,EtatPlacesPipe],
   templateUrl: './details-evenement.html',
   styleUrl: './details-evenement.css'
 })
@@ -30,4 +31,9 @@ export class DetailsEvenement {
 
     return this.evenementsService.getPlacesRestantes(evenement);
   });
+  
+  estTermine = computed(() => {
+  const evenement = this.evenement();
+  return evenement !== undefined && evenement.date < new Date();
+});
 }
