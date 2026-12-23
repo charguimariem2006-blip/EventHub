@@ -1,0 +1,33 @@
+import { Component, inject, computed } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { EvenementsService } from '../../services/evenements';
+import { DatePipe } from '@angular/common';
+@Component({
+  selector: 'app-details-evenement',
+  standalone: true,
+  imports: [DatePipe],
+  templateUrl: './details-evenement.html',
+  styleUrl: './details-evenement.css'
+})
+export class DetailsEvenement {
+
+  private route = inject(ActivatedRoute);
+
+  private evenementsService = inject(EvenementsService);
+
+  id = Number(this.route.snapshot.paramMap.get('id'));
+
+  evenement = computed(() =>
+    this.evenementsService.getById(this.id)
+  );
+
+  placesRestantes = computed(() => {
+    const evenement = this.evenement();
+
+    if (!evenement) {
+      return 0;
+    }
+
+    return this.evenementsService.getPlacesRestantes(evenement);
+  });
+}

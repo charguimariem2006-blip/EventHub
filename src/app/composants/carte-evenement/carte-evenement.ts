@@ -1,11 +1,11 @@
 import { Component, input, output, computed } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { Evenement } from '../../modeles/evenement';
-
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-carte-evenement',
   standalone: true,
-  imports: [DatePipe],
+  imports: [DatePipe,RouterLink],
   templateUrl: './carte-evenement.html',
   styleUrl: './carte-evenement.css'
 })

@@ -1,0 +1,183 @@
+/* Main container */
+.details-container {
+  max-width: 950px;
+  margin: 45px auto;
+  padding: 40px;
+
+  background: #ffffff;
+  border-radius: 18px;
+
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+/* Header */
+.details-header {
+  padding-bottom: 25px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 7px 14px;
+
+  background: #eef2ff;
+  color: #4338ca;
+
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.details-header h1 {
+  margin: 18px 0 10px;
+
+  color: #1e293b;
+  font-size: 32px;
+  font-weight: 750;
+}
+
+.club-name {
+  color: #64748b;
+  font-size: 15px;
+}
+
+/* Description */
+.details-description {
+  margin: 30px 0;
+}
+
+.details-description h2,
+.availability-section h2 {
+  margin-bottom: 15px;
+  color: #1e293b;
+  font-size: 20px;
+}
+
+.details-description p {
+  color: #64748b;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* Information grid */
+.details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 30px 0;
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 20px;
+
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+
+  transition: 0.25s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-3px);
+  border-color: #a5b4fc;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.info-icon {
+  font-size: 25px;
+}
+
+.info-label {
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.info-card p {
+  margin-top: 5px;
+  color: #334155;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Availability */
+.availability-section {
+  margin-top: 30px;
+  padding: 22px;
+
+  background: #f8fafc;
+  border-radius: 12px;
+}
+
+.status {
+  display: inline-block;
+  padding: 9px 18px;
+
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.termine {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.complet {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.derniere-place {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.disponible {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+/* Not found */
+.not-found {
+  max-width: 600px;
+  margin: 100px auto;
+  padding: 40px;
+  text-align: center;
+
+  background: #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+.not-found h2 {
+  color: #1e293b;
+  margin-bottom: 12px;
+}
+
+.not-found p {
+  color: #64748b;
+}
+
+/* Responsive design */
+@media (max-width: 650px) {
+
+  .details-container {
+    margin: 20px 12px;
+    padding: 22px;
+  }
+
+  .details-header h1 {
+    font-size: 24px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
