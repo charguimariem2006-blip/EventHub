@@ -1,0 +1,117 @@
+<div class="reservation-container">
+
+  <h1>Réserver un événement</h1>
+
+  @if (evenement) {
+
+    <div class="event-info">
+
+      <h2>{{ evenement.titre }}</h2>
+
+      <p>
+        Places disponibles :
+        <strong>{{ placesRestantes }}</strong>
+      </p>
+
+    </div>
+
+    @if (placesRestantes > 0) {
+
+      <form [formGroup]="formulaire" (ngSubmit)="reserver()">
+
+        <!-- Number of places -->
+        <div class="form-group">
+
+          <label for="nbPlaces">Nombre de places</label>
+
+          <input
+            id="nbPlaces"
+            type="number"
+            formControlName="nbPlaces"
+          >
+
+          @if (
+            formulaire.get('nbPlaces')?.touched &&
+            formulaire.get('nbPlaces')?.invalid
+          ) {
+
+            <small class="error">
+
+              @if (formulaire.get('nbPlaces')?.errors?.['required']) {
+                Veuillez saisir le nombre de places.
+              }
+
+              @if (formulaire.get('nbPlaces')?.errors?.['min']) {
+                Vous devez réserver au moins une place.
+              }
+
+              @if (formulaire.get('nbPlaces')?.errors?.['max']) {
+                Le nombre de places demandé dépasse les places disponibles.
+              }
+
+            </small>
+
+          }
+
+        </div>
+
+        <!-- Telephone -->
+        <div class="form-group">
+
+          <label for="telephone">Téléphone</label>
+
+          <input
+            id="telephone"
+            type="tel"
+            formControlName="telephone"
+            placeholder="Exemple : 22123456"
+          >
+
+          @if (
+            formulaire.get('telephone')?.touched &&
+            formulaire.get('telephone')?.invalid
+          ) {
+
+            <small class="error">
+
+              @if (formulaire.get('telephone')?.errors?.['required']) {
+                Le numéro de téléphone est obligatoire.
+              }
+
+              @if (formulaire.get('telephone')?.errors?.['pattern']) {
+                Le numéro doit contenir exactement 8 chiffres.
+              }
+
+            </small>
+
+          }
+
+        </div>
+
+        <button type="submit">
+          Confirmer la réservation
+        </button>
+
+      </form>
+
+    } @else {
+
+      <p class="error">
+        Désolé, cet événement est complet.
+      </p>
+
+    }
+
+  } @else {
+
+    <p class="error">
+      Événement introuvable.
+    </p>
+
+  }
+
+  @if (message) {
+    <p class="error">{{ message }}</p>
+  }
+
+</div>

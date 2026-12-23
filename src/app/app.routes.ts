@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { Liste } from './pages/liste/liste';
-
+import { authGuard } from './guards/auth-guard';
 export const routes: Routes = [
 
   {
@@ -27,6 +27,12 @@ export const routes: Routes = [
       import('./pages/connexion/connexion')
         .then(m => m.Connexion),
     title: 'Connexion'
-  }
-
+  },
+{
+  path: 'evenements/:id/reserver',
+  loadComponent: () =>
+    import('./pages/reservation/reservation')
+      .then(m => m.ReservationComponent),
+  canActivate: [authGuard]
+},
 ];

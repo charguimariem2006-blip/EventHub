@@ -85,6 +85,24 @@
   }
 
 </div>
+<!-- Reservation button -->
+@if (placesRestantes() > 0){
+
+  <a
+    [routerLink]="['/evenements', event.id, 'reserver']"
+    class="reservation-button">
+
+    Réserver maintenant
+
+  </a>
+
+}@else {
+
+  <p class="error">
+    Désolé, cet événement est complet.
+  </p>
+
+}
 
   </section>
 
