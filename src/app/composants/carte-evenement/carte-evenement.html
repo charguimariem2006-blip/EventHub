@@ -1,5 +1,4 @@
 <article class="event-card" [class.termine]="estTermine()">
-
   <!-- Event category -->
   <div class="event-category">
 
@@ -24,12 +23,6 @@
     }
 
   </div>
-
-<a class="details-link" [routerLink]="['/evenements', evenement().id]">
-  Voir les détails
-  <span>→</span>
-</a>
-
   <!-- Favorite button -->
   <button
     class="favorite-button"
@@ -39,7 +32,9 @@
     {{ estFavori() ? '❤️' : '♡' }}
   </button>
 
+
   <!-- Event information -->
+   <a [routerLink]="['/evenements', evenement().id]">
   <div class="event-content">
 
     <h2>{{ evenement().titre }}</h2>
@@ -85,5 +80,5 @@
 }
 
   </div>
-
+</a>
 </article>

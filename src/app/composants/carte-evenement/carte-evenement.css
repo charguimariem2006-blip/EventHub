@@ -7,7 +7,12 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
   transition: transform 0.3s, box-shadow 0.3s;
 }
-
+.event-card a,
+.event-card .event-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
 .event-card:hover {
   transform: translateY(-5px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
@@ -49,12 +54,13 @@
   position: absolute;
   top: 18px;
   right: 18px;
+  z-index: 2;
+
   border: none;
   background: transparent;
   font-size: 25px;
   cursor: pointer;
 }
-
 .event-content h2 {
   font-size: 20px;
   color: #111827;
@@ -108,38 +114,4 @@
 
 .event-card.termine {
   opacity: 0.7;
-}
-/* Event details link */
-.details-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-
-  margin-top: 15px;
-  padding: 10px 18px;
-
-  background: #eef2ff;
-  color: #4338ca;
-
-  border: 1px solid #c7d2fe;
-  border-radius: 8px;
-
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-
-  transition: all 0.25s ease;
-}
-
-.details-link:hover {
-  background: #4338ca;
-  color: white;
-  border-color: #4338ca;
-  transform: translateY(-2px);
-  box-shadow: 0 4px 10px rgba(67, 56, 202, 0.2);
-}
-
-.details-link:active {
-  transform: scale(0.97);
 }
